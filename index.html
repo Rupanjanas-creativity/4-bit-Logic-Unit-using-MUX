@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive demonstration of a 4-bit logic unit using AND, OR, XOR, NOT gates and a 4-to-1 multiplexer.">
+  <title>4-bit Logic Unit | Computer Organisation Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">LOGIC<span>LAB</span></a>
+    <span class="tag">COMPUTER ORGANISATION MINI PROJECT</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">GROUP J · BBIT · SEMESTER 3</p>
+      <h1>4-bit <span>Logic Unit</span></h1>
+      <p class="intro">Explore how AND, OR, XOR and NOT operations are selected using a 4-to-1 multiplexer.</p>
+      <div class="chips"><span>Logic Gates</span><span>4:1 MUX</span><span>4-bit Output</span></div>
+    </section>
+
+    <section class="simulator panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">INTERACTIVE DEMO</p><h2>Logic Unit Simulator</h2></div>
+        <span class="live"><i></i> READY</span>
+      </div>
+
+      <div class="input-grid">
+        <label class="input-card" for="inputA">
+          <span class="input-label">OPERAND A</span>
+          <input id="inputA" type="text" inputmode="numeric" maxlength="4" value="1010" autocomplete="off" spellcheck="false">
+          <small>4-bit binary input</small>
+        </label>
+        <label class="input-card" for="inputB">
+          <span class="input-label">OPERAND B</span>
+          <input id="inputB" type="text" inputmode="numeric" maxlength="4" value="1100" autocomplete="off" spellcheck="false">
+          <small>Ignored when NOT is selected</small>
+        </label>
+      </div>
+
+      <div class="operation-area">
+        <div class="section-heading compact"><h3>Select Operation</h3><span class="muted">MUX select inputs</span></div>
+        <div class="operations" role="group" aria-label="Select logic operation">
+          <button class="operation active" data-code="00"><b>AND</b><span>S1S0 = 00</span></button>
+          <button class="operation" data-code="01"><b>OR</b><span>S1S0 = 01</span></button>
+          <button class="operation" data-code="10"><b>XOR</b><span>S1S0 = 10</span></button>
+          <button class="operation" data-code="11"><b>NOT A</b><span>S1S0 = 11</span></button>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="result-top"><span>OUTPUT Y</span><span id="selectedOp">AND · SELECT 00</span></div>
+        <div class="output-bits" id="outputBits" aria-live="polite">1000</div>
+        <div class="result-bottom">
+          <span>Decimal: <strong id="decimalOutput">8</strong></span>
+          <span>Selection: <strong id="selectOutput">00</strong></span>
+        </div>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <button class="primary" id="calculate">Calculate output</button>
+        <button class="secondary" id="reset">Reset example</button>
+      </div>
+    </section>
+
+    <section class="panel explanation">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>Multiplexer selection table</h2>
+      <p class="muted">The two selection inputs decide which gate output reaches the final output.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>S1</th><th>S0</th><th>Selected operation</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>AND</td><td>A AND B</td></tr>
+            <tr><td>0</td><td>1</td><td>OR</td><td>A OR B</td></tr>
+            <tr><td>1</td><td>0</td><td>XOR</td><td>A XOR B</td></tr>
+            <tr><td>1</td><td>1</td><td>NOT</td><td>NOT A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel about">
+      <p class="eyebrow">PROJECT OVERVIEW</p>
+      <h2>About this project</h2>
+      <p>This mini project demonstrates a 4-bit combinational logic unit. Four identical 1-bit slices perform the selected operation on corresponding bits of operands A and B. A 4-to-1 multiplexer selects the required result for each bit.</p>
+      <div class="stats">
+        <div><strong>4</strong><span>Operations</span></div>
+        <div><strong>4-bit</strong><span>Input / Output</span></div>
+        <div><strong>1,024</strong><span>Combinations verified</span></div>
+      </div>
+      <p class="note">Verification result stated in the project report: all 1,024 input combinations passed with zero failures.</p>
+    </section>
+
+    <section class="panel team">
+      <p class="eyebrow">PROJECT TEAM</p>
+      <h2>Group J · BBIT</h2>
+      <ul>
+        <li>Kakoli Mandal <span>27600125109</span></li>
+        <li>Swastika Brahma <span>27600125110</span></li>
+        <li>Rupanjana Ghosh <span>27600125111</span></li>
+        <li>Ankita Manna <span>27600125112</span></li>
+      </ul>
+      <p class="muted footnote">Department of Computer Science &amp; Engineering · Academic Session 2026–27</p>
+    </section>
+  </main>
+
+  <footer>Made for a Computer Organisation mini project · Group J, BBIT</footer>
+  <script src="script.js"></script>
+</body>
+</html>
