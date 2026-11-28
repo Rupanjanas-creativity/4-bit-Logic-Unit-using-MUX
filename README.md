@@ -38,13 +38,15 @@ The accompanying project report describes truth-table verification and an exhaus
 
 ## Project team — Group J
 
-- Kakoli Mandal — 27600125109
-- Swastika Brahma — 27600125110
-- Rupanjana Ghosh — 27600125111
-- Ankita Manna — 27600125112
+- Kakoli Mandal 
+- Swastika Brahma 
+- Rupanjana Ghosh 
+- Ankita Manna 
 
 **Subject:** Computer Organisation  
 **Department:** Computer Science & Engineering  
 **Institute:** Budge Budge Institute of Technology (BBIT), Kolkata  
 **Semester:** 3rd  
 **Academic Session:** 2026–27
+# 4-bit-Logic-Unit-using-MUX
+4-bit Logic Unit using AND, OR, XOR, NOT gates and 4:1 MUX
